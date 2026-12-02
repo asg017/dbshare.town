@@ -1,0 +1,110 @@
+{
+  "lexicon": 1,
+  "id": "town.dbshare.defs",
+  "description": "Views served by the dbshare.town listing AppView.",
+  "defs": {
+    "databaseView": {
+      "type": "object",
+      "description": "A listed database, as returned in search results.",
+      "required": ["uri", "cid", "author", "name", "content", "createdAt", "indexedAt", "inspection"],
+      "properties": {
+        "uri": { "type": "string", "format": "at-uri" },
+        "cid": { "type": "string", "format": "cid" },
+        "author": { "type": "ref", "ref": "#authorView" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "license": { "type": "string" },
+        "content": { "type": "union", "refs": ["#blobContentView"], "description": "Open union, mirrors the record's content." },
+        "createdAt": { "type": "string", "format": "datetime" },
+        "updatedAt": { "type": "string", "format": "datetime" },
+        "indexedAt": { "type": "string", "format": "datetime" },
+        "likeCount": { "type": "integer", "minimum": 0, "description": "Accounts that like this database (town.dbshare.like)." },
+        "inspection": { "type": "ref", "ref": "#inspectionSummary" }
+      }
+    },
+    "databaseViewDetailed": {
+      "type": "object",
+      "description": "A listed database with its full table list.",
+      "required": ["uri", "cid", "author", "name", "content", "createdAt", "indexedAt", "inspection"],
+      "properties": {
+        "uri": { "type": "string", "format": "at-uri" },
+        "cid": { "type": "string", "format": "cid" },
+        "author": { "type": "ref", "ref": "#authorView" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "license": { "type": "string" },
+        "content": { "type": "union", "refs": ["#blobContentView"], "description": "Open union, mirrors the record's content." },
+        "createdAt": { "type": "string", "format": "datetime" },
+        "updatedAt": { "type": "string", "format": "datetime" },
+        "indexedAt": { "type": "string", "format": "datetime" },
+        "likeCount": { "type": "integer", "minimum": 0, "description": "Accounts that like this database (town.dbshare.like)." },
+        "inspection": { "type": "ref", "ref": "#inspectionDetail" }
+      }
+    },
+    "authorView": {
+      "type": "object",
+      "description": "An account. displayName and avatar come from the account's town.dbshare.profile record. They are absent when it doesn't set them, or when the account asked not to be shown to logged-out viewers.",
+      "required": ["did"],
+      "properties": {
+        "did": { "type": "string", "format": "did" },
+        "handle": { "type": "string", "format": "handle", "description": "Present only when the handle resolves back to the DID." },
+        "displayName": { "type": "string", "maxLength": 640, "maxGraphemes": 64 },
+        "avatar": { "type": "string", "format": "uri", "description": "Image URL: this AppView's /avatar proxy for the town.dbshare.profile avatar." }
+      }
+    },
+    "profileView": {
+      "type": "object",
+      "description": "An account's town.dbshare.profile, with its pinned databases resolved.",
+      "required": ["did", "databaseCount"],
+      "properties": {
+        "did": { "type": "string", "format": "did" },
+        "handle": { "type": "string", "format": "handle", "description": "Present only when the handle resolves back to the DID." },
+        "displayName": { "type": "string", "maxLength": 640, "maxGraphemes": 64 },
+        "avatar": { "type": "string", "format": "uri" },
+        "description": { "type": "string", "maxLength": 2560, "maxGraphemes": 256 },
+        "links": { "type": "array", "maxLength": 5, "items": { "type": "string", "format": "uri" } },
+        "pinnedDatabases": { "type": "array", "maxLength": 6, "items": { "type": "ref", "ref": "#databaseView" }, "description": "Pinned databases that are listed and not moderated, in pin order." },
+        "databaseCount": { "type": "integer", "minimum": 0, "description": "Listed databases by this account." }
+      }
+    },
+    "blobContentView": {
+      "type": "object",
+      "required": ["cid", "size", "mimeType", "format"],
+      "properties": {
+        "cid": { "type": "string", "format": "cid" },
+        "size": { "type": "integer", "minimum": 0 },
+        "mimeType": { "type": "string" },
+        "format": { "type": "string", "knownValues": ["sqlite", "duckdb", "csv", "parquet"] },
+        "url": { "type": "string", "format": "uri", "description": "com.atproto.sync.getBlob URL on the owner's PDS." }
+      }
+    },
+    "inspectionSummary": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "type": "string", "knownValues": ["pending", "running", "ok", "too_large", "failed", "unsupported"] },
+        "tableCount": { "type": "integer", "minimum": 0 },
+        "tableNames": { "type": "array", "maxLength": 20, "items": { "type": "string" }, "description": "The first 20 table and view names, alphabetically." }
+      }
+    },
+    "inspectionDetail": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "type": "string", "knownValues": ["pending", "running", "ok", "too_large", "failed", "unsupported"] },
+        "error": { "type": "string" },
+        "tables": { "type": "array", "items": { "type": "ref", "ref": "#tableView" } }
+      }
+    },
+    "tableView": {
+      "type": "object",
+      "required": ["name", "type", "columns"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "knownValues": ["table", "view"] },
+        "rowCount": { "type": "integer", "minimum": 0, "description": "Absent for views and virtual tables." },
+        "columns": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

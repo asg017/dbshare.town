@@ -1,0 +1,15 @@
+{
+  "lexicon": 1,
+  "id": "town.dbshare.vault",
+  "defs": {
+    "main": {
+      "type": "space",
+      "key": "literal:self",
+      "title": "Private databases",
+      "description": "One owner-only space per account (com.atproto.personalspace policy, space key \"self\") for the account's private databases: town.dbshare.database records whose blobs are space blobs. Records in a vault omit listed, since nothing in it is public.",
+      "collections": [
+        "town.dbshare.database"
+      ]
+    }
+  }
+}

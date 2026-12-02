@@ -1,0 +1,93 @@
+{
+  "lexicon": 1,
+  "id": "town.dbshare.database",
+  "description": "A dataset (today a SQLite file) stored on the owner's PDS.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "name",
+          "content",
+          "createdAt"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 640,
+            "maxGraphemes": 64,
+            "description": "Display name."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 3000,
+            "maxGraphemes": 300
+          },
+          "content": {
+            "type": "union",
+            "refs": [
+              "#blobContent"
+            ],
+            "description": "Where the data lives and what format it is in. Open union: more variants (e.g. data served by a host) may be added, so clients must handle an unknown $type, e.g. by showing the record as unsupported."
+          },
+          "license": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Short license label. Preferably an SPDX identifier or expression (e.g. CC-BY-4.0, MIT OR Apache-2.0); otherwise a short custom name such as LicenseRef-custom."
+          },
+          "licenseText": {
+            "type": "string",
+            "maxLength": 100000,
+            "description": "Full license text, e.g. for a custom license or one with added terms. When present it is the authoritative text, over any standard text implied by license."
+          },
+          "listed": {
+            "type": "boolean",
+            "default": false,
+            "description": "The author asks for this database to appear in public listings, directories and search run by cooperating services. Advisory only: the record and blob stay publicly readable and direct links keep working either way. Absent means false. Listing services must drop the database when this becomes false or the record is deleted."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Set when the blob or metadata is replaced."
+          }
+        }
+      }
+    },
+    "blobContent": {
+      "type": "object",
+      "description": "The data is one file stored as a blob on the owner's PDS.",
+      "required": [
+        "file",
+        "format"
+      ],
+      "properties": {
+        "file": {
+          "type": "blob",
+          "accept": [
+            "*/*"
+          ],
+          "maxSize": 314572800,
+          "description": "The data file. Its mimeType is a hint only; format says how to read it. Practical cap is the PDS's describeServer.blobUploadLimit."
+        },
+        "format": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": [
+            "sqlite",
+            "duckdb",
+            "csv",
+            "parquet"
+          ],
+          "description": "How to read file. sqlite: a SQLite database in rollback-journal mode (WAL must be checkpointed). Clients should show formats they cannot open as unsupported."
+        }
+      }
+    }
+  }
+}

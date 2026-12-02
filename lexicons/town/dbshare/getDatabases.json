@@ -1,0 +1,27 @@
+{
+  "lexicon": 1,
+  "id": "town.dbshare.getDatabases",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Get several listed databases at once. URIs that are not listed (unlisted, deleted, moderated, not indexed yet) are left out; order is not kept.",
+      "parameters": {
+        "type": "params",
+        "required": ["uris"],
+        "properties": {
+          "uris": { "type": "array", "minLength": 1, "maxLength": 25, "items": { "type": "string", "format": "at-uri" } }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["databases"],
+          "properties": {
+            "databases": { "type": "array", "items": { "type": "ref", "ref": "town.dbshare.defs#databaseView" } }
+          }
+        }
+      }
+    }
+  }
+}

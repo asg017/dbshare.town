@@ -1,0 +1,28 @@
+{
+  "lexicon": 1,
+  "id": "town.dbshare.getProfile",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Get an account's town.dbshare.profile, with its pinned databases resolved. NotFound when the AppView doesn't know the account, or it is moderated.",
+      "parameters": {
+        "type": "params",
+        "required": ["actor"],
+        "properties": {
+          "actor": { "type": "string", "format": "at-identifier", "description": "DID or handle." }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["profile"],
+          "properties": {
+            "profile": { "type": "ref", "ref": "town.dbshare.defs#profileView" }
+          }
+        }
+      },
+      "errors": [{ "name": "NotFound" }]
+    }
+  }
+}

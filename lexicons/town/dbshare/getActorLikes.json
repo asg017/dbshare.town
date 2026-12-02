@@ -1,0 +1,39 @@
+{
+  "lexicon": 1,
+  "id": "town.dbshare.getActorLikes",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Listed databases one account has liked, most recently liked first. Likes of unlisted databases are left out, so this public list never advertises them.",
+      "parameters": {
+        "type": "params",
+        "required": ["did"],
+        "properties": {
+          "did": { "type": "string", "format": "did" },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 100, "default": 25 },
+          "cursor": { "type": "string" }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["likes"],
+          "properties": {
+            "cursor": { "type": "string" },
+            "likes": { "type": "array", "items": { "type": "ref", "ref": "#likeView" } }
+          }
+        }
+      }
+    },
+    "likeView": {
+      "type": "object",
+      "required": ["uri", "createdAt", "database"],
+      "properties": {
+        "uri": { "type": "string", "format": "at-uri", "description": "The town.dbshare.like record." },
+        "createdAt": { "type": "string", "format": "datetime" },
+        "database": { "type": "ref", "ref": "town.dbshare.defs#databaseView" }
+      }
+    }
+  }
+}

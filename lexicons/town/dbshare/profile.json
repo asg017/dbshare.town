@@ -1,0 +1,28 @@
+{
+  "lexicon": 1,
+  "id": "town.dbshare.profile",
+  "description": "A dbshare.town profile. Every field is optional. Apps show only what is set here: no name means the handle, and nothing is filled in from other profiles such as app.bsky.actor.profile.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "literal:self",
+      "record": {
+        "type": "object",
+        "properties": {
+          "displayName": { "type": "string", "maxGraphemes": 64, "maxLength": 640 },
+          "description": { "type": "string", "maxGraphemes": 256, "maxLength": 2560, "description": "Tagline or short bio, plain text." },
+          "avatar": { "type": "blob", "accept": ["image/png", "image/jpeg"], "maxSize": 1000000, "description": "Small square image shown next to the account's databases." },
+          "links": { "type": "array", "maxLength": 5, "items": { "type": "string", "format": "uri" }, "description": "Web pages about the account, shown on its profile. AppViews may drop non-https links." },
+          "pinnedDatabases": {
+            "type": "array",
+            "maxLength": 6,
+            "items": { "type": "string", "format": "at-uri" },
+            "description": "The account's own town.dbshare.database records to feature on its profile, in order. Pins to other accounts' records are ignored."
+          },
+          "labels": { "type": "union", "refs": ["com.atproto.label.defs#selfLabels"], "description": "Self-label values for the account." },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}

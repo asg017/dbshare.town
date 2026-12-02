@@ -1,0 +1,23 @@
+{
+  "lexicon": 1,
+  "id": "town.dbshare.like",
+  "description": "A like of a town.dbshare.database record. Likes live in the liker's repo and are public, like everything else there.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["subject", "createdAt"],
+        "properties": {
+          "subject": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "The liked database. uri identifies it, and cid is the version that was liked. Likes count for the database across later edits, so clients and AppViews group them by uri."
+          },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "dbshare-scripts",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check:lexicons": "node check-lexicons.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@atproto/lex-document": "0.2.0",
+    "@atproto/syntax": "0.8.0",
+    "@types/node": "24.19.2",
+    "typescript": "7.0.2"
+  }
+}
